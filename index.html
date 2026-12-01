@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ViaGuincho — Encontre um guincho</title>
+<meta name="theme-color" content="#FF6B00">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<script>/* CSS reserva se a unpkg falhar */addEventListener("error",function f(e){var t=e.target;if(t&&t.href&&t.href.indexOf("unpkg.com/leaflet")>-1){removeEventListener("error",f,true);var l=document.createElement("link");l.rel="stylesheet";l.href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css";document.head.appendChild(l)}},true)</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap">
+<link rel="stylesheet" href="css/styles.css">
+<script>document.documentElement.classList.add("js")</script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="truck" viewBox="0 0 400 220"><rect width="400" height="220" fill="#292929"/><rect y="170" width="400" height="50" fill="#171717"/><path d="M0 172h400" stroke="#FF9F43" stroke-width="3" stroke-dasharray="18 14"/><path d="M40 150v-38h60l22 22v16z" fill="#FF6B00"/><path d="M92 118h20l12 14H92z" fill="#171717"/><rect x="120" y="108" width="230" height="14" rx="4" fill="#FF6B00"/><path d="M150 108l14-26h54l18 26z" fill="#fff"/><rect x="40" y="148" width="320" height="10" rx="5" fill="#FF7A00"/><circle cx="80" cy="168" r="17" fill="#fff"/><circle cx="80" cy="168" r="7" fill="#171717"/><circle cx="300" cy="168" r="17" fill="#fff"/><circle cx="300" cy="168" r="7" fill="#171717"/><circle cx="340" cy="168" r="17" fill="#fff"/><circle cx="340" cy="168" r="7" fill="#171717"/></symbol></svg>
+<div class="demo-banner" role="note">Versão de demonstração: login, guinchos e acompanhamento são <strong>simulados</strong>. Nenhuma solicitação chega a profissionais reais.</div>
+<header class="top" id="top"><div class="wrap">
+  <a class="brand" href="#"><span class="logo" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M2 16V8h11l3 4h4v4"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/></svg></span>ViaGuincho</a>
+  <button class="burger" id="burger" aria-expanded="false" aria-controls="nav" aria-label="Abrir menu">☰</button>
+  <nav class="nav" id="nav" aria-label="Principal">
+    <a href="#">Início</a><a href="#como">Como funciona</a><a href="#servicos">Serviços</a><a href="#/solicitar">Solicitar guincho</a>
+    <button class="btn ghost" id="btn-auth" type="button">Entrar</button>
+    <a class="btn primary" href="#/solicitar">Solicitar guincho</a>
+  </nav>
+</div></header>
+<main>
+<div data-view="home">
+<section class="hero"><div class="wrap">
+  <div class="hero-copy">
+    <p class="eyebrow">Assistência veicular</p>
+    <h1 class="rise">Precisou de guincho? <span class="accent">Estamos aqui para ajudar.</span></h1>
+    <p class="lead rise d1">Informe onde está, escolha o veículo e acompanhe o pedido em um só lugar.</p>
+    <div class="cta rise d2"><a class="btn primary" href="#/solicitar">Solicitar agora</a><a class="btn ghost-d" href="#como">Como funciona</a></div>
+    <ul class="chips rise d3"><li>⚡ Pedido em poucos passos</li><li>📍 GPS só com sua permissão</li><li>🗺️ Acompanhamento no mapa</li></ul>
+  </div>
+  <div class="hero-media"><div class="photo "><svg class="ph" aria-hidden="true"><use href="#truck"/></svg><img src="assets/img/hero-guincho.jpg" alt="Guincho plataforma em atendimento rodoviário" loading="lazy" onerror="this.remove()"></div><div class="float f1">📍 Localização com autorização</div><div class="float f2">🚚 Acompanhe o status</div></div>
+</div></section>
+<section id="como" class="section"><div class="wrap">
+  <p class="eyebrow dark-e">Como funciona</p><h2 class="reveal">Do pedido ao acompanhamento</h2>
+  <ol class="steps">
+    <li class="reveal"><b>1</b><h3>Entre ou crie sua conta</h3><p>Somente os dados necessários.</p></li>
+    <li class="reveal"><b>2</b><h3>Informe a localização</h3><p>GPS, endereço ou ponto no mapa.</p></li>
+    <li class="reveal"><b>3</b><h3>Escolha o veículo</h3><p>Tipo, modelo e motivo do guincho.</p></li>
+    <li class="reveal"><b>4</b><h3>Confirme e acompanhe</h3><p>Revise o resumo e veja o status.</p></li>
+  </ol>
+  <div class="cta" style="margin-top:2rem"><a class="btn primary" href="#/solicitar">Começar solicitação</a></div>
+</div></section>
+<section id="servicos" class="section" style="background:#fafafa"><div class="wrap">
+  <p class="eyebrow dark-e">Nossos serviços</p><h2 class="reveal">Veículos que você pode solicitar</h2>
+  <p class="muted">Categorias aceitas pelo formulário de pedido; a disponibilidade depende dos prestadores.</p>
+  <div class="svc-grid"><article class="svc reveal"><div class="photo sm"><span class="ph-ico" aria-hidden="true">🚗</span><img src="assets/img/serv-carro.jpg" alt="Guincho transportando um carro" loading="lazy" onerror="this.remove()"></div><div class="svc-body"><h3>Carros</h3><p>Pane, pneu furado ou veículo que não liga.</p><button class="btn link svc-btn" type="button" data-veic="Carro">Solicitar →</button></div></article><article class="svc reveal"><div class="photo sm"><span class="ph-ico" aria-hidden="true">🏍️</span><img src="assets/img/serv-moto.jpg" alt="Moto em transporte" loading="lazy" onerror="this.remove()"></div><div class="svc-body"><h3>Motos</h3><p>Transporte de motocicletas.</p><button class="btn link svc-btn" type="button" data-veic="Moto">Solicitar →</button></div></article><article class="svc reveal"><div class="photo sm"><span class="ph-ico" aria-hidden="true">🚐</span><img src="assets/img/serv-utilitario.jpg" alt="Utilitário ou van em guincho" loading="lazy" onerror="this.remove()"></div><div class="svc-body"><h3>SUVs, vans e utilitários</h3><p>Veículos maiores, conforme o prestador.</p><button class="btn link svc-btn" type="button" data-veic="Utilitário">Solicitar →</button></div></article><article class="svc reveal"><div class="photo sm"><span class="ph-ico" aria-hidden="true">⚠️</span><img src="assets/img/serv-acidente.jpg" alt="Veículo acidentado" loading="lazy" onerror="this.remove()"></div><div class="svc-body"><h3>Veículos acidentados</h3><p>Escolha "Acidente" como motivo ao solicitar.</p><button class="btn link svc-btn" type="button" data-veic="">Solicitar →</button></div></article></div>
+</div></section>
+<section class="section dark"><div class="wrap">
+  <p class="eyebrow">Benefícios</p><h2 class="reveal">Simples e transparente</h2>
+  <div class="trust">
+    <div class="reveal"><h3>⚡ Praticidade</h3><p>Pedido dividido em etapas curtas, com os dados preservados ao voltar.</p></div>
+    <div class="reveal"><h3>🗺️ Acompanhamento</h3><p>Status do atendimento em mapa e painel.</p></div>
+    <div class="reveal"><h3>🔍 Transparência</h3><p>Sem preços ou tempos inventados: só o que for calculado ou informado.</p></div>
+  </div>
+</div></section>
+<section class="section"><div class="wrap">
+  <p class="eyebrow dark-e">Perguntas frequentes</p><h2 class="reveal">Dúvidas comuns</h2>
+  <div class="faq"><details class="reveal"><summary>Preciso criar conta para solicitar?</summary><p>Sim. O pedido exige login para que o atendimento fique vinculado a você. Nesta versão a autenticação é demonstrativa.</p></details><details class="reveal"><summary>A plataforma mostra preço?</summary><p>Somente quando o prestador informar um valor. Nesta versão nenhum preço é estimado.</p></details><details class="reveal"><summary>Os guinchos do mapa são reais?</summary><p>Não nesta versão: os exibidos são simulados e identificados como demonstração.</p></details><details class="reveal"><summary>Como é usada minha localização?</summary><p>Apenas após sua autorização no navegador. Você também pode digitar o endereço ou marcar no mapa.</p></details><details class="reveal"><summary>Posso cancelar?</summary><p>Sim, na tela de acompanhamento, com confirmação. Regras de cancelamento serão definidas com o backend.</p></details></div>
+</div></section>
+<section class="section pro"><div class="wrap"><div>
+  <p class="eyebrow">Para profissionais</p><h2>Você trabalha com guincho?</h2>
+  <p class="muted">O cadastro e o painel profissional serão disponibilizados com o backend.</p>
+  <button class="btn primary" disabled title="Cadastro profissional: Etapa 2">Quero me cadastrar (em breve)</button></div>
+  <div class="photo "><svg class="ph" aria-hidden="true"><use href="#truck"/></svg><img src="assets/img/profissional.jpg" alt="Caminhão de guincho em operação" loading="lazy" onerror="this.remove()"></div></div></section>
+</div>
+
+<div data-view="solicitar" hidden><div class="wrap flow">
+  <ol class="progress" id="progress" aria-label="Etapas do pedido"><li class="on">1 · Conta</li><li>2 · Local</li><li>3 · Veículo</li><li>4 · Confirmar</li></ol>
+
+  <section class="step card" id="s0"><h2 tabindex="-1">Entre para solicitar</h2>
+    <div class="tabs2" role="group" aria-label="Acesso"><button type="button" id="tab-login" aria-pressed="true">Entrar</button><button type="button" id="tab-cad" aria-pressed="false">Criar conta</button></div>
+    <p class="hint">Autenticação demonstrativa: e-mail e senha são validados no navegador e <strong>não são enviados nem guardados</strong>. O login real chega com o backend.</p>
+    <form id="f-auth" novalidate>
+      <div id="g-nome" hidden><label for="a-nome">Nome</label><input id="a-nome" autocomplete="name"></div>
+      <label for="a-email">E-mail</label><input id="a-email" type="email" autocomplete="email">
+      <label for="a-senha">Senha</label><input id="a-senha" type="password" autocomplete="current-password">
+      <p id="auth-err" class="msg err" role="alert"></p>
+      <button class="btn primary big" type="submit" id="btn-auth-go">Entrar e continuar</button>
+    </form></section>
+
+  <section class="step card" id="s1" hidden><h2 tabindex="-1">Onde está o veículo?</h2>
+    <div class="field"><span aria-hidden="true">📍</span><input id="origem" aria-label="Endereço de retirada" placeholder="Endereço, bairro, cidade ou CEP" autocomplete="off"><button id="btn-buscar" class="btn ghost" type="button">Buscar</button></div>
+    <button id="btn-gps" class="btn ghost big" type="button">🎯 Usar minha localização atual</button>
+    <p id="msg-busca" class="msg" role="status" aria-live="polite"></p>
+    <div class="mapsel" role="group" aria-label="Tipo de mapa"><button type="button" data-prov="leaflet" aria-pressed="true">Mapa aberto (OpenStreetMap)</button><button type="button" data-prov="google" aria-pressed="false">Google Maps</button></div>
+    <p class="hint map-note" role="status" aria-live="polite"></p>
+    <div class="mapbox">
+      <div id="map-loc" class="map" role="application" aria-label="Mapa para escolher o local de retirada"></div>
+      <div class="center-pin" id="center-pin" aria-hidden="true"><span class="pin-head"></span><span class="pin-shadow"></span></div>
+      <div class="pin-addr" id="pin-addr" role="status" aria-live="polite">Arraste o mapa para posicionar o pino</div>
+      <button type="button" id="btn-locate" class="locate-btn" aria-label="Usar minha localização atual">🎯</button>
+    </div>
+    <p class="hint">Arraste o mapa até o pino ficar sobre o veículo, ou toque no ponto desejado. Sem GPS? Digite o endereço acima.</p>
+    <label for="ref">Referência (opcional)</label><input id="ref" placeholder="Ex.: em frente ao mercado">
+    <label for="destino">Destino (opcional)</label><input id="destino" placeholder="Oficina, casa, endereço…">
+    <h3 style="margin-top:1.2rem">Guinchos próximos <span class="tag">DEMONSTRAÇÃO</span></h3>
+    <p class="hint">Distância em linha reta. Escolha é opcional.</p><ul id="lista" class="cards"></ul>
+    <p id="err1" class="msg err" role="alert"></p>
+    <div class="row nav-row"><button class="btn ghost" data-go="0" type="button">Voltar</button><button class="btn primary" id="go2" type="button">Continuar</button></div></section>
+
+  <section class="step card" id="s2" hidden><h2 tabindex="-1">Qual veículo e qual o problema?</h2>
+    <fieldset class="veh"><legend>Tipo de veículo</legend><div class="vgrid"><label class="vcard"><input type="radio" name="veic" value="Carro"><span aria-hidden="false"><i aria-hidden="true">🚗</i><b>Carro</b></span></label><label class="vcard"><input type="radio" name="veic" value="Moto"><span aria-hidden="false"><i aria-hidden="true">🏍️</i><b>Moto</b></span></label><label class="vcard"><input type="radio" name="veic" value="Utilitário"><span aria-hidden="false"><i aria-hidden="true">🚙</i><b>Utilitário</b></span></label><label class="vcard"><input type="radio" name="veic" value="Van"><span aria-hidden="false"><i aria-hidden="true">🚐</i><b>Van</b></span></label><label class="vcard"><input type="radio" name="veic" value="Caminhão"><span aria-hidden="false"><i aria-hidden="true">🚛</i><b>Caminhão</b></span></label></div></fieldset>
+    <div class="two"><div><label for="f-marca">Marca</label><input id="f-marca"></div><div><label for="f-modelo">Modelo</label><input id="f-modelo"></div>
+    <div><label for="f-ano">Ano</label><input id="f-ano" inputmode="numeric" maxlength="4"></div><div><label for="f-cor">Cor</label><input id="f-cor"></div></div>
+    <label for="f-placa">Placa (opcional)</label><input id="f-placa" maxlength="8" autocapitalize="characters">
+    <label for="f-prob">Motivo</label><select id="f-prob"><option value="">Selecione</option><option>Pane mecânica</option><option>Pneu furado</option><option>Bateria descarregada</option><option>Acidente</option><option>Veículo não liga</option><option>Outro problema</option></select>
+    <label for="f-tel">Telefone para contato</label><input id="f-tel" type="tel" autocomplete="tel" placeholder="(11) 99999-9999"><p class="hint">Verificação do telefone: backend (pendente).</p>
+    <label for="f-obs">Observações (opcional)</label><textarea id="f-obs" rows="2"></textarea>
+    <p id="err2" class="msg err" role="alert"></p>
+    <div class="row nav-row"><button class="btn ghost" data-go="1" type="button">Voltar</button><button class="btn primary" id="go3" type="button">Revisar</button></div></section>
+
+  <section class="step card" id="s3" hidden><h2 tabindex="-1">Confirme sua solicitação</h2>
+    <dl id="resumo"></dl>
+    <p class="hint"><strong>Preço e tempo:</strong> não estimados. O valor deve ser informado pelo prestador; o tempo exige serviço de rotas.</p>
+    <div class="row nav-row"><button class="btn ghost" data-go="2" type="button">Voltar</button><button class="btn primary" id="btn-confirma" type="button">Confirmar solicitação</button></div></section>
+</div></div>
+
+<div data-view="acompanhar" hidden><div class="track">
+  <div id="map-track" class="map" role="application" aria-label="Mapa de acompanhamento"></div>
+  <aside class="sheet" aria-label="Acompanhamento">
+    <h2>Atendimento <span id="t-id"></span> <span class="tag">SIMULADO</span></h2>
+    <p id="t-msg" class="lead2" role="status" aria-live="polite"></p>
+    <ol id="stepper" class="stepper"></ol>
+    <dl id="t-info"></dl>
+    <div class="mapsel" role="group" aria-label="Tipo de mapa"><button type="button" data-prov="leaflet" aria-pressed="true">Mapa aberto (OpenStreetMap)</button><button type="button" data-prov="google" aria-pressed="false">Google Maps</button></div>
+    <p class="hint map-note" role="status" aria-live="polite"></p>
+    <div class="row wrapr"><button id="btn-center" class="btn ghost" type="button">Centralizar</button><button id="btn-sim" class="btn" type="button">Simular próximo status</button><button id="btn-chat" class="btn ghost" type="button" disabled title="Mensagens: Etapa 4">Contato (em breve)</button><button id="btn-cancel" class="btn ghost" type="button">Cancelar</button></div>
+    <p class="hint">Sem backend não há rastreamento real: o status e o guincho exibidos são simulados.</p>
+  </aside>
+</div></div>
+</main>
+<footer><div class="wrap">
+  <div class="cols">
+    <div><a class="brand" href="#" style="color:#fff">ViaGuincho</a><p>Plataforma para solicitar guinchos. Marca provisória.</p></div>
+    <div><h3>Links</h3><a href="#como">Como funciona</a><a href="#servicos">Serviços</a><a href="#/solicitar">Solicitar guincho</a></div>
+    <div><h3>Contato e legal</h3><span>Canal de suporte, Termos de uso e Política de Privacidade (LGPD): a definir antes do lançamento.</span></div>
+  </div>
+  <p class="legal">© 2026 ViaGuincho. Dados de guinchos exibidos neste ambiente são fictícios.</p>
+</div></footer>
+<a class="fab hide" id="fab" href="#/solicitar">Solicitar guincho</a>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>window.L||document.write('<script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"><\/script>')</script>
+<script src="js/config.js"></script>
+<script src="js/demo-data.js"></script>
+<script src="js/maps.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
